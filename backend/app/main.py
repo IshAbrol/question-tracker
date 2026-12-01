@@ -20,10 +20,16 @@ from app.auth import (
     get_current_user, ACCESS_TOKEN_EXPIRE_MINUTES
 )
 
-# Create tables
-Base.metadata.create_all(bind=engine)
-
 app = FastAPI(title="Question Tracker")
+
+# Create tables on startup
+@app.on_event("startup")
+def create_tables():
+    try:
+        Base.metadata.create_all(bind=engine)
+    except Exception as e:
+        print(f"Warning: Could not create tables on startup: {e}")
+        pass
 
 # CORS configuration
 cors_origins = os.getenv("CORS_ORIGINS", "http://localhost:3000").split(",")
