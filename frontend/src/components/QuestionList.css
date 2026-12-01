@@ -1,0 +1,140 @@
+.question-list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.empty-state {
+  text-align: center;
+  padding: 40px;
+  color: var(--text-tertiary);
+  font-size: 16px;
+}
+
+.question-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 15px;
+  padding: 16px;
+  background-color: var(--bg-primary);
+  border-radius: 10px;
+  border: 1px solid var(--border-color);
+  transition: all 0.3s;
+  cursor: pointer;
+}
+
+.question-item:hover {
+  box-shadow: var(--shadow-md);
+  border-color: var(--primary);
+  background-color: var(--bg-secondary);
+}
+
+.checkbox-wrapper {
+  position: relative;
+  flex-shrink: 0;
+  margin-top: 2px;
+}
+
+.question-checkbox {
+  position: absolute;
+  opacity: 0;
+  cursor: pointer;
+  width: 20px;
+  height: 20px;
+}
+
+.checkbox-label {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 20px;
+  height: 20px;
+  border: 2px solid var(--border-color);
+  border-radius: 4px;
+  background-color: var(--bg-secondary);
+  transition: all 0.3s;
+  cursor: pointer;
+}
+
+.question-checkbox:checked + .checkbox-label {
+  background: linear-gradient(135deg, var(--primary), var(--secondary));
+  border-color: var(--primary);
+}
+
+.question-checkbox:checked + .checkbox-label::after {
+  content: '✓';
+  color: white;
+  font-size: 12px;
+  font-weight: bold;
+}
+
+.question-checkbox:hover + .checkbox-label {
+  border-color: var(--primary);
+}
+
+.question-checkbox:disabled + .checkbox-label {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.question-content {
+  flex: 1;
+}
+
+.question-text {
+  margin: 0 0 8px 0;
+  color: var(--text-primary);
+  font-size: 15px;
+  line-height: 1.5;
+  font-weight: 500;
+}
+
+.question-meta {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.techs {
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+.tech-badge {
+  display: inline-block;
+  padding: 4px 10px;
+  background-color: rgba(37, 99, 235, 0.1);
+  color: var(--primary);
+  border-radius: 12px;
+  font-size: 12px;
+  font-weight: 500;
+}
+
+.scenario-badge {
+  display: inline-block;
+  padding: 4px 10px;
+  background-color: rgba(245, 158, 11, 0.1);
+  color: var(--warning);
+  border-radius: 12px;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.source-text {
+  font-size: 12px;
+  color: var(--text-tertiary);
+  font-style: italic;
+}
+
+@media (max-width: 768px) {
+  .question-item {
+    padding: 12px;
+    gap: 12px;
+  }
+
+  .question-text {
+    font-size: 14px;
+  }
+}
